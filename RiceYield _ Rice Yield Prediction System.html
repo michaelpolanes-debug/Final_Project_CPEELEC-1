@@ -1,0 +1,1241 @@
+<!DOCTYPE html>
+<!-- saved from url=(0041)file:///C:/Users/Administrator/my23.html# -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RiceYield | Rice Yield Prediction System</title>
+<script src="./RiceYield _ Rice Yield Prediction System_files/chart.js.download"></script>
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Segoe UI,Arial,sans-serif;background:#f4f7f2;color:#25372b}
+button,input,select{font:inherit}
+button{cursor:pointer;border:0;border-radius:8px;padding:12px 17px;font-weight:600}
+.primary{background:#26734b;color:white}
+.primary:hover{background:#195b38}
+.secondary{background:#e9f2e8;color:#26734b}
+.hidden{display:none!important}
+a{color:#26734b}
+
+/* AUTHENTICATION */
+#loginPage{
+min-height:100vh;
+display:grid;
+grid-template-columns:1fr 1fr;
+background:white;
+}
+.login-left{
+background:linear-gradient(140deg,#103d28,#398054);
+color:white;
+padding:10%;
+display:flex;
+flex-direction:column;
+justify-content:center;
+}
+.login-left h1{font-size:45px;line-height:1.15;margin:35px 0 15px}
+.login-left p{line-height:1.8;color:#e1eee3}
+.login-right{display:grid;place-items:center;padding:30px}
+.login-box{width:min(410px,100%)}
+.login-box h2{font-size:30px;color:#174b32;margin-bottom:8px}
+.login-box>p{color:#78877a;margin-bottom:25px}
+.auth-tabs{display:flex;gap:8px;margin-bottom:25px}
+.auth-tab{
+flex:1;background:#edf4eb;color:#55715b;
+padding:12px;border-radius:8px;
+}
+.auth-tab.active{background:#26734b;color:white}
+.field{margin-bottom:16px}
+.field label{display:block;font-size:13px;font-weight:700;margin-bottom:8px}
+.field input,.field select{
+width:100%;padding:13px;border:1px solid #dce5dc;
+border-radius:8px;outline:none;background:white;
+}
+.field input:focus,.field select:focus{border-color:#26734b}
+.login-box button.full{width:100%}
+.auth-link{
+display:block;text-align:center;margin-top:17px;
+font-size:13px;color:#26734b;text-decoration:none;
+font-weight:600;
+}
+.auth-link:hover{text-decoration:underline}
+.auth-message{font-size:13px;margin-top:12px;line-height:1.5}
+.auth-error{color:#c34b4b}
+.auth-success{color:#26734b}
+.password-note{font-size:11px;color:#829083;line-height:1.5}
+.brand{font-size:22px;font-weight:800}
+.brand span{color:#a9d68e}
+
+/* SIDEBAR */
+#app{min-height:100vh}
+.sidebar{
+position:fixed;left:0;top:0;bottom:0;width:245px;
+background:#143e2b;color:white;padding:25px 15px;z-index:5;
+}
+.logo{font-size:22px;font-weight:800;padding:5px 10px 35px}
+.logo span{color:#a9d68e}
+.nav-title{font-size:10px;color:#a9c0ae;letter-spacing:2px;padding:10px}
+.nav{
+display:block;width:100%;background:transparent;color:#dbe8dc;
+text-align:left;padding:14px 12px;margin:4px 0;border-radius:8px;
+}
+.nav:hover,.nav.active{background:#2c6947;color:white}
+.logout{
+position:absolute;bottom:25px;left:15px;
+width:calc(100% - 30px);background:#ffffff1c;color:white;
+}
+
+/* MAIN */
+.main{margin-left:245px}
+.topbar{
+height:70px;background:white;border-bottom:1px solid #e5ebe4;
+display:flex;align-items:center;justify-content:space-between;
+padding:0 30px;position:sticky;top:0;z-index:3;
+}
+.topbar small{color:#819084}
+.user-badge{
+background:#edf5e9;color:#26734b;border-radius:20px;
+padding:9px 13px;font-size:12px;font-weight:bold;
+}
+.content{max-width:1450px;margin:auto;padding:28px}
+.page{display:none}
+.page.active{display:block}
+.heading{margin-bottom:22px}
+.heading h1{font-size:29px;color:#174b32;margin:8px 0}
+.heading p{color:#78877a;font-size:14px;line-height:1.6}
+.eyebrow{font-size:11px;letter-spacing:2px;color:#398054;font-weight:bold}
+
+/* DASHBOARD */
+.hero{
+background:linear-gradient(110deg,#e1efda,#f2f6e9);
+padding:35px;border-radius:15px;display:flex;
+align-items:center;justify-content:space-between;margin-bottom:22px;
+}
+.hero h1{font-size:34px;color:#174b32;margin:12px 0}
+.hero p{max-width:700px;color:#657867;line-height:1.7;font-size:14px}
+.hero-icon{font-size:90px}
+.grid{display:grid;gap:17px}
+.stats{grid-template-columns:repeat(4,1fr);margin-bottom:22px}
+.stat,.card{
+background:white;border:1px solid #e5ebe4;border-radius:12px;padding:21px;
+}
+.stat small{display:block;color:#819084;font-size:10px;font-weight:bold;letter-spacing:1px}
+.stat strong{display:block;font-size:28px;color:#174b32;margin:10px 0}
+.stat p{font-size:11px;color:#829083;margin:0}
+.two{grid-template-columns:1.2fr .8fr}
+.three{grid-template-columns:repeat(3,1fr)}
+.card h2{font-size:17px;color:#174b32;margin:0 0 17px}
+.card p{font-size:13px;color:#77877a;line-height:1.7}
+.chart{height:300px;position:relative}
+.notice{
+background:#eff6eb;border:1px solid #dfebd9;padding:14px;
+border-radius:8px;font-size:12px;line-height:1.7;
+color:#55715b;margin-top:12px;
+}
+.warning{background:#fff7e8;border-color:#f0e3c4;color:#826a35}
+.features{grid-template-columns:repeat(3,1fr)}
+.feature{background:white;padding:18px;border:1px solid #e5ebe4;border-radius:11px}
+.feature h3{font-size:14px;color:#174b32}
+.feature p{font-size:12px;color:#819084;line-height:1.6}
+
+/* PREDICTION AND TABLES */
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.result{
+display:none;margin-top:20px;background:#eaf4e6;
+border:1px solid #cfe3c8;padding:22px;border-radius:11px;
+}
+.result strong{font-size:40px;color:#174b32}
+.result p{font-size:13px;color:#647766}
+.metric{font-size:28px;font-weight:bold;color:#174b32}
+.table-wrap{overflow:auto}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th,td{text-align:left;padding:13px;border-bottom:1px solid #edf0eb}
+th{background:#f6f9f5;color:#718176;font-size:10px}
+td{color:#506254}
+.empty{text-align:center;color:#819084;padding:25px}
+.upload{
+border:2px dashed #b7cdb5;background:#f8fbf6;
+padding:30px;text-align:center;border-radius:12px;
+}
+.upload input{margin:18px}
+.footer{text-align:center;padding:25px;color:#9aa79c;font-size:11px}
+.small-button{padding:9px 12px;font-size:12px}
+.profile-info{display:flex;align-items:center;gap:12px}
+.avatar{
+width:38px;height:38px;border-radius:50%;background:#e4f1df;
+color:#26734b;display:grid;place-items:center;font-weight:bold;
+}
+
+@media(max-width:950px){
+.stats{grid-template-columns:repeat(2,1fr)}
+.features{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:650px){
+#loginPage{grid-template-columns:1fr}
+.login-left{display:none}
+.sidebar{width:65px;padding:15px 5px}
+.logo{font-size:0;padding:10px}
+.logo:after{content:"🌾";font-size:23px}
+.nav-title{display:none}
+.nav{text-align:center;font-size:0;padding:15px 4px}
+.nav:first-letter{font-size:16px}
+.logout{font-size:0;width:55px;left:5px}
+.logout:after{content:"↪";font-size:18px}
+.main{margin-left:65px}
+.content{padding:15px}
+.topbar{padding:0 13px}
+.two,.three{grid-template-columns:1fr}
+.features{grid-template-columns:1fr}
+.hero-icon{display:none}
+.form-grid{grid-template-columns:1fr}
+.user-badge{font-size:9px;padding:7px}
+}
+</style>
+</head>
+
+<body>
+
+<!-- AUTHENTICATION PAGE -->
+<section id="loginPage" class="hidden">
+
+<div class="login-left">
+<div class="brand">🌾 RiceYield<span>Predict</span></div>
+<h1>Rice Yield Prediction System</h1>
+<p>A smarter way to understand rice production through historical agricultural data and machine learning.</p>
+<p>AGRICULTURAL DATA ANALYTICS · FINAL PROJECT</p>
+</div>
+
+<div class="login-right">
+<div class="login-box">
+
+<div id="loginForm" class="">
+<h2>Welcome Back!</h2>
+<p>Sign in to access your dashboard.</p>
+
+<div class="field">
+<label>Username</label>
+<input id="loginUsername" placeholder="Enter your username" required="">
+</div>
+
+<div class="field">
+<label>Password</label>
+<input id="loginPassword" type="password" placeholder="Enter your password" required="">
+</div>
+
+<button class="primary full" onclick="login()">LOGIN →</button>
+
+<div id="loginMessage" class="auth-message auth-error"></div>
+
+<a href="file:///C:/Users/Administrator/my23.html#" class="auth-link" onclick="showAuth('forgot')">Forgot Password?</a>
+<a href="file:///C:/Users/Administrator/my23.html#" class="auth-link" onclick="showAuth('register')">Don't have an account? Create Account</a>
+</div>
+
+<!-- CREATE ACCOUNT -->
+<div id="registerForm" class="hidden">
+<h2>Create Account</h2>
+<p>Register to start using RiceYieldPredict.</p>
+
+<div class="field">
+<label>Full Name</label>
+<input id="regName" placeholder="Enter your full name">
+</div>
+
+<div class="field">
+<label>Email Address</label>
+<input id="regEmail" type="email" placeholder="Enter your email">
+</div>
+
+<div class="field">
+<label>Username</label>
+<input id="regUsername" placeholder="Create a username">
+</div>
+
+<div class="field">
+<label>Password</label>
+<input id="regPassword" type="password" placeholder="Create a password">
+</div>
+
+<div class="field">
+<label>Confirm Password</label>
+<input id="regConfirm" type="password" placeholder="Confirm your password">
+</div>
+
+<p class="password-note">Use at least 6 characters for your password.</p>
+
+<button class="primary full" onclick="registerAccount()">CREATE ACCOUNT</button>
+
+<div id="registerMessage" class="auth-message auth-success">Account created successfully! You can now log in.</div>
+
+<a href="file:///C:/Users/Administrator/my23.html#" class="auth-link" onclick="showAuth('login')">Already have an account? Login</a>
+</div>
+
+<!-- FORGOT PASSWORD -->
+<div id="forgotForm" class="hidden">
+<h2>Reset Password</h2>
+<p>Verify your registered account to create a new password.</p>
+
+<div class="field">
+<label>Username</label>
+<input id="resetUsername" placeholder="Enter your username">
+</div>
+
+<div class="field">
+<label>Registered Email</label>
+<input id="resetEmail" type="email" placeholder="Enter your email">
+</div>
+
+<div class="field">
+<label>New Password</label>
+<input id="resetPassword" type="password" placeholder="Enter new password">
+</div>
+
+<div class="field">
+<label>Confirm New Password</label>
+<input id="resetConfirm" type="password" placeholder="Confirm new password">
+</div>
+
+<button class="primary full" onclick="resetPassword()">RESET PASSWORD</button>
+
+<div id="resetMessage" class="auth-message"></div>
+
+<a href="file:///C:/Users/Administrator/my23.html#" class="auth-link" onclick="showAuth('login')">Back to Login</a>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- APPLICATION -->
+<div id="app" class="">
+
+<aside class="sidebar">
+<div class="logo">🌾 RiceYield<span>Predict</span></div>
+<div class="nav-title">MAIN MENU</div>
+
+<button class="nav" onclick="showPage('home',this)">⌂ &nbsp; Home</button>
+<button class="nav" onclick="showPage('predict',this)">✳ &nbsp; Predict Rice Yield</button>
+<button class="nav" onclick="showPage('historical',this)">⌁ &nbsp; Historical Data</button>
+<button class="nav" onclick="showPage('evaluation',this)">▥ &nbsp; Model Evaluation</button>
+<button class="nav" onclick="showPage('history',this)">▤ &nbsp; Prediction History</button>
+<button class="nav active" onclick="showPage('dataset',this)">⇧ &nbsp; Dataset Upload</button>
+<button class="nav" onclick="showPage('about',this)">ⓘ &nbsp; About Project</button>
+
+<button class="logout" onclick="logout()">LOG OUT</button>
+</aside>
+
+<main class="main">
+
+<header class="topbar">
+<div>
+<b id="pageTitle">Dataset Upload</b><br>
+<small>Rice Yield Prediction System</small>
+</div>
+<div class="profile-info">
+<div class="avatar" id="userInitial">A</div>
+<div>
+<b id="displayUser">ARGE C. ORBOC</b><br>
+<small>Account</small>
+</div>
+</div>
+</header>
+
+<div class="content">
+
+<!-- HOME -->
+<section id="home" class="page">
+<div class="hero">
+<div>
+<span class="eyebrow">AGRICULTURAL DATA ANALYTICS</span>
+<h1>Welcome, <span id="welcomeName">ARGE</span>!</h1>
+<p>Analyze historical rice yield records and estimate rice production based on a selected country or region and year.</p>
+<button class="primary" onclick="showPage('predict')">Start Prediction →</button>
+</div>
+<div class="hero-icon">🌾</div>
+</div>
+
+<div class="grid stats">
+<div class="stat">
+<small>DATA OBSERVATIONS</small>
+<strong id="totalRecords">9,934</strong>
+<p>Imported dataset records</p>
+</div>
+<div class="stat">
+<small>COUNTRIES / REGIONS</small>
+<strong id="totalEntities">170</strong>
+<p>Unique locations</p>
+</div>
+<div class="stat">
+<small>YEAR COVERAGE</small>
+<strong id="yearRange">1961–2024</strong>
+<p>Historical data range</p>
+</div>
+<div class="stat">
+<small>PREDICTIONS MADE</small>
+<strong id="totalPredictions">2</strong>
+<p>Saved prediction records</p>
+</div>
+</div>
+
+<div class="grid two">
+<div class="card">
+<h2>Historical Rice Yield Overview</h2>
+<div class="chart"><canvas id="overviewChart" height="300" style="display: block; box-sizing: border-box; height: 300px; width: 575.8px;" width="575"></canvas></div>
+</div>
+
+<div class="card">
+<h2>Project Overview</h2>
+<p>This system uses historical rice yield records from Our World in Data, based on information from the Food and Agriculture Organization (FAO).</p>
+<div class="notice"><b>Input Features</b><br>Country or Region and Year</div>
+<div class="notice"><b>Target Variable</b><br>Rice Yield (Tonnes per Hectare)</div>
+<div class="notice warning">The current HTML prototype uses a linear trend calculation. The proposed final implementation uses Random Forest Regression through Weka.</div>
+</div>
+</div>
+
+<h2 style="color:#174b32;margin-top:30px">System Features</h2>
+<div class="grid features">
+<div class="feature"><h3>🌾 Rice Yield Prediction</h3><p>Estimate rice yield based on selected country and year.</p></div>
+<div class="feature"><h3>📊 Historical Analysis</h3><p>Explore historical rice yield data using charts.</p></div>
+<div class="feature"><h3>📈 Model Evaluation</h3><p>View MAE, RMSE and R-squared evaluation metrics.</p></div>
+<div class="feature"><h3>📁 Dataset Management</h3><p>Import and validate the agricultural CSV dataset.</p></div>
+<div class="feature"><h3>📋 Prediction History</h3><p>Review previous predictions saved in the browser.</p></div>
+<div class="feature"><h3>👤 User Account</h3><p>Register and access the system using your own account.</p></div>
+</div>
+</section>
+
+<!-- PREDICT -->
+<section id="predict" class="page">
+<div class="heading">
+<span class="eyebrow">PREDICTION MODULE</span>
+<h1>Predict Rice Yield</h1>
+<p>Select a country or region and enter the year to generate an estimated rice yield.</p>
+</div>
+
+<div class="grid two">
+<div class="card">
+<h2>Prediction Information</h2>
+
+<div class="field">
+<label>Country or Region</label>
+<select id="country"><option value="Afghanistan">Afghanistan</option><option value="Africa">Africa</option><option value="Africa (FAO)">Africa (FAO)</option><option value="Albania">Albania</option><option value="Algeria">Algeria</option><option value="Americas (FAO)">Americas (FAO)</option><option value="Angola">Angola</option><option value="Argentina">Argentina</option><option value="Asia">Asia</option><option value="Asia (FAO)">Asia (FAO)</option><option value="Australia">Australia</option><option value="Australia and New Zealand (FAO)">Australia and New Zealand (FAO)</option><option value="Azerbaijan">Azerbaijan</option><option value="Bangladesh">Bangladesh</option><option value="Belize">Belize</option><option value="Benin">Benin</option><option value="Bhutan">Bhutan</option><option value="Bolivia">Bolivia</option><option value="Brazil">Brazil</option><option value="Brunei">Brunei</option><option value="Bulgaria">Bulgaria</option><option value="Burkina Faso">Burkina Faso</option><option value="Burundi">Burundi</option><option value="Cambodia">Cambodia</option><option value="Cameroon">Cameroon</option><option value="Caribbean (FAO)">Caribbean (FAO)</option><option value="Central African Republic">Central African Republic</option><option value="Central America (FAO)">Central America (FAO)</option><option value="Central Asia (FAO)">Central Asia (FAO)</option><option value="Chad">Chad</option><option value="Chile">Chile</option><option value="China">China</option><option value="China (FAO)">China (FAO)</option><option value="Colombia">Colombia</option><option value="Comoros">Comoros</option><option value="Congo">Congo</option><option value="Costa Rica">Costa Rica</option><option value="Cote d'Ivoire">Cote d'Ivoire</option><option value="Cuba">Cuba</option><option value="Democratic Republic of Congo">Democratic Republic of Congo</option><option value="Dominican Republic">Dominican Republic</option><option value="East Timor">East Timor</option><option value="Eastern Africa (FAO)">Eastern Africa (FAO)</option><option value="Eastern Asia (FAO)">Eastern Asia (FAO)</option><option value="Eastern Europe (FAO)">Eastern Europe (FAO)</option><option value="Ecuador">Ecuador</option><option value="Egypt">Egypt</option><option value="El Salvador">El Salvador</option><option value="Eswatini">Eswatini</option><option value="Ethiopia">Ethiopia</option><option value="Europe">Europe</option><option value="Europe (FAO)">Europe (FAO)</option><option value="European Union (27)">European Union (27)</option><option value="Fiji">Fiji</option><option value="France">France</option><option value="French Guiana">French Guiana</option><option value="Gabon">Gabon</option><option value="Gambia">Gambia</option><option value="Ghana">Ghana</option><option value="Greece">Greece</option><option value="Guatemala">Guatemala</option><option value="Guinea">Guinea</option><option value="Guinea-Bissau">Guinea-Bissau</option><option value="Guyana">Guyana</option><option value="Haiti">Haiti</option><option value="High-income countries">High-income countries</option><option value="Honduras">Honduras</option><option value="Hong Kong">Hong Kong</option><option value="Hungary">Hungary</option><option value="India">India</option><option value="Indonesia">Indonesia</option><option value="Iran">Iran</option><option value="Iraq">Iraq</option><option value="Italy">Italy</option><option value="Jamaica">Jamaica</option><option value="Japan">Japan</option><option value="Kazakhstan">Kazakhstan</option><option value="Kenya">Kenya</option><option value="Kyrgyzstan">Kyrgyzstan</option><option value="Land Locked Developing Countries (FAO)">Land Locked Developing Countries (FAO)</option><option value="Laos">Laos</option><option value="Least Developed Countries (FAO)">Least Developed Countries (FAO)</option><option value="Liberia">Liberia</option><option value="Low Income Food Deficit Countries (FAO)">Low Income Food Deficit Countries (FAO)</option><option value="Low-income countries">Low-income countries</option><option value="Lower-middle-income countries">Lower-middle-income countries</option><option value="Madagascar">Madagascar</option><option value="Malawi">Malawi</option><option value="Malaysia">Malaysia</option><option value="Mali">Mali</option><option value="Mauritania">Mauritania</option><option value="Mauritius">Mauritius</option><option value="Melanesia (FAO)">Melanesia (FAO)</option><option value="Mexico">Mexico</option><option value="Micronesia (FAO)">Micronesia (FAO)</option><option value="Micronesia (country)">Micronesia (country)</option><option value="Middle Africa (FAO)">Middle Africa (FAO)</option><option value="Morocco">Morocco</option><option value="Mozambique">Mozambique</option><option value="Myanmar">Myanmar</option><option value="Nepal">Nepal</option><option value="Net Food Importing Developing Countries (FAO)">Net Food Importing Developing Countries (FAO)</option><option value="Nicaragua">Nicaragua</option><option value="Niger">Niger</option><option value="Nigeria">Nigeria</option><option value="North America">North America</option><option value="North Korea">North Korea</option><option value="North Macedonia">North Macedonia</option><option value="Northern Africa (FAO)">Northern Africa (FAO)</option><option value="Northern America (FAO)">Northern America (FAO)</option><option value="Oceania">Oceania</option><option value="Oceania (FAO)">Oceania (FAO)</option><option value="Pakistan">Pakistan</option><option value="Panama">Panama</option><option value="Papua New Guinea">Papua New Guinea</option><option value="Paraguay">Paraguay</option><option value="Peru">Peru</option><option value="Philippines">Philippines</option><option value="Portugal">Portugal</option><option value="Puerto Rico">Puerto Rico</option><option value="Reunion">Reunion</option><option value="Romania">Romania</option><option value="Russia">Russia</option><option value="Rwanda">Rwanda</option><option value="Saint Vincent and the Grenadines">Saint Vincent and the Grenadines</option><option value="Saudi Arabia">Saudi Arabia</option><option value="Senegal">Senegal</option><option value="Sierra Leone">Sierra Leone</option><option value="Small Island Developing States (FAO)">Small Island Developing States (FAO)</option><option value="Solomon Islands">Solomon Islands</option><option value="Somalia">Somalia</option><option value="South Africa">South Africa</option><option value="South America">South America</option><option value="South America (FAO)">South America (FAO)</option><option value="South Korea">South Korea</option><option value="South Sudan">South Sudan</option><option value="South-eastern Asia (FAO)">South-eastern Asia (FAO)</option><option value="Southern Africa (FAO)">Southern Africa (FAO)</option><option value="Southern Asia (FAO)">Southern Asia (FAO)</option><option value="Southern Europe (FAO)">Southern Europe (FAO)</option><option value="Spain">Spain</option><option value="Sri Lanka">Sri Lanka</option><option value="Sudan">Sudan</option><option value="Sudan (former)">Sudan (former)</option><option value="Suriname">Suriname</option><option value="Syria">Syria</option><option value="Taiwan">Taiwan</option><option value="Tajikistan">Tajikistan</option><option value="Tanzania">Tanzania</option><option value="Thailand">Thailand</option><option value="Togo">Togo</option><option value="Trinidad and Tobago">Trinidad and Tobago</option><option value="Turkey">Turkey</option><option value="Turkmenistan">Turkmenistan</option><option value="USSR">USSR</option><option value="Uganda">Uganda</option><option value="Ukraine">Ukraine</option><option value="United States">United States</option><option value="Upper-middle-income countries">Upper-middle-income countries</option><option value="Uruguay">Uruguay</option><option value="Uzbekistan">Uzbekistan</option><option value="Venezuela">Venezuela</option><option value="Vietnam">Vietnam</option><option value="Western Africa (FAO)">Western Africa (FAO)</option><option value="Western Asia (FAO)">Western Asia (FAO)</option><option value="Western Europe (FAO)">Western Europe (FAO)</option><option value="World">World</option><option value="Yugoslavia">Yugoslavia</option><option value="Zambia">Zambia</option><option value="Zimbabwe">Zimbabwe</option></select>
+</div>
+
+<div class="field">
+<label>Prediction Year</label>
+<input type="number" id="year" placeholder="Enter year (e.g. 2025)" min="1800" max="2100">
+</div>
+
+<button class="primary" onclick="predictYield()">GENERATE PREDICTION →</button>
+<button class="secondary" onclick="resetPrediction()">RESET</button>
+
+<div id="predictionResult" class="result" style="display: none;">
+<span class="eyebrow">ESTIMATED RICE YIELD</span>
+<br>
+<strong id="yieldValue">4.329</strong>
+<p>Tonnes per hectare</p>
+<p id="resultInfo">Philippines | 2023 | Calculated from 64 historical observations. This is a trend estimate, not an official forecast.</p>
+</div>
+<div id="predictionError" class="auth-message auth-error"></div>
+</div>
+
+<div class="card">
+<h2>Prediction Process</h2>
+<p>1. Select a country or region.</p>
+<p>2. Enter the target year.</p>
+<p>3. The system retrieves historical records.</p>
+<p>4. A regression trend is calculated from the historical data.</p>
+<p>5. The estimated rice yield is displayed.</p>
+<div class="notice">The result is an estimate based on historical trends, not an official agricultural forecast.</div>
+</div>
+</div>
+</section>
+
+<!-- HISTORICAL -->
+<section id="historical" class="page">
+<div class="heading">
+<span class="eyebrow">DATA ANALYSIS</span>
+<h1>Historical Rice Yield</h1>
+<p>View historical rice yield information by country or region.</p>
+</div>
+
+<div class="card">
+<div class="field">
+<label>Select Country or Region</label>
+<select id="historyCountry" onchange="drawHistorical()"><option value="Afghanistan">Afghanistan</option><option value="Africa">Africa</option><option value="Africa (FAO)">Africa (FAO)</option><option value="Albania">Albania</option><option value="Algeria">Algeria</option><option value="Americas (FAO)">Americas (FAO)</option><option value="Angola">Angola</option><option value="Argentina">Argentina</option><option value="Asia">Asia</option><option value="Asia (FAO)">Asia (FAO)</option><option value="Australia">Australia</option><option value="Australia and New Zealand (FAO)">Australia and New Zealand (FAO)</option><option value="Azerbaijan">Azerbaijan</option><option value="Bangladesh">Bangladesh</option><option value="Belize">Belize</option><option value="Benin">Benin</option><option value="Bhutan">Bhutan</option><option value="Bolivia">Bolivia</option><option value="Brazil">Brazil</option><option value="Brunei">Brunei</option><option value="Bulgaria">Bulgaria</option><option value="Burkina Faso">Burkina Faso</option><option value="Burundi">Burundi</option><option value="Cambodia">Cambodia</option><option value="Cameroon">Cameroon</option><option value="Caribbean (FAO)">Caribbean (FAO)</option><option value="Central African Republic">Central African Republic</option><option value="Central America (FAO)">Central America (FAO)</option><option value="Central Asia (FAO)">Central Asia (FAO)</option><option value="Chad">Chad</option><option value="Chile">Chile</option><option value="China">China</option><option value="China (FAO)">China (FAO)</option><option value="Colombia">Colombia</option><option value="Comoros">Comoros</option><option value="Congo">Congo</option><option value="Costa Rica">Costa Rica</option><option value="Cote d'Ivoire">Cote d'Ivoire</option><option value="Cuba">Cuba</option><option value="Democratic Republic of Congo">Democratic Republic of Congo</option><option value="Dominican Republic">Dominican Republic</option><option value="East Timor">East Timor</option><option value="Eastern Africa (FAO)">Eastern Africa (FAO)</option><option value="Eastern Asia (FAO)">Eastern Asia (FAO)</option><option value="Eastern Europe (FAO)">Eastern Europe (FAO)</option><option value="Ecuador">Ecuador</option><option value="Egypt">Egypt</option><option value="El Salvador">El Salvador</option><option value="Eswatini">Eswatini</option><option value="Ethiopia">Ethiopia</option><option value="Europe">Europe</option><option value="Europe (FAO)">Europe (FAO)</option><option value="European Union (27)">European Union (27)</option><option value="Fiji">Fiji</option><option value="France">France</option><option value="French Guiana">French Guiana</option><option value="Gabon">Gabon</option><option value="Gambia">Gambia</option><option value="Ghana">Ghana</option><option value="Greece">Greece</option><option value="Guatemala">Guatemala</option><option value="Guinea">Guinea</option><option value="Guinea-Bissau">Guinea-Bissau</option><option value="Guyana">Guyana</option><option value="Haiti">Haiti</option><option value="High-income countries">High-income countries</option><option value="Honduras">Honduras</option><option value="Hong Kong">Hong Kong</option><option value="Hungary">Hungary</option><option value="India">India</option><option value="Indonesia">Indonesia</option><option value="Iran">Iran</option><option value="Iraq">Iraq</option><option value="Italy">Italy</option><option value="Jamaica">Jamaica</option><option value="Japan">Japan</option><option value="Kazakhstan">Kazakhstan</option><option value="Kenya">Kenya</option><option value="Kyrgyzstan">Kyrgyzstan</option><option value="Land Locked Developing Countries (FAO)">Land Locked Developing Countries (FAO)</option><option value="Laos">Laos</option><option value="Least Developed Countries (FAO)">Least Developed Countries (FAO)</option><option value="Liberia">Liberia</option><option value="Low Income Food Deficit Countries (FAO)">Low Income Food Deficit Countries (FAO)</option><option value="Low-income countries">Low-income countries</option><option value="Lower-middle-income countries">Lower-middle-income countries</option><option value="Madagascar">Madagascar</option><option value="Malawi">Malawi</option><option value="Malaysia">Malaysia</option><option value="Mali">Mali</option><option value="Mauritania">Mauritania</option><option value="Mauritius">Mauritius</option><option value="Melanesia (FAO)">Melanesia (FAO)</option><option value="Mexico">Mexico</option><option value="Micronesia (FAO)">Micronesia (FAO)</option><option value="Micronesia (country)">Micronesia (country)</option><option value="Middle Africa (FAO)">Middle Africa (FAO)</option><option value="Morocco">Morocco</option><option value="Mozambique">Mozambique</option><option value="Myanmar">Myanmar</option><option value="Nepal">Nepal</option><option value="Net Food Importing Developing Countries (FAO)">Net Food Importing Developing Countries (FAO)</option><option value="Nicaragua">Nicaragua</option><option value="Niger">Niger</option><option value="Nigeria">Nigeria</option><option value="North America">North America</option><option value="North Korea">North Korea</option><option value="North Macedonia">North Macedonia</option><option value="Northern Africa (FAO)">Northern Africa (FAO)</option><option value="Northern America (FAO)">Northern America (FAO)</option><option value="Oceania">Oceania</option><option value="Oceania (FAO)">Oceania (FAO)</option><option value="Pakistan">Pakistan</option><option value="Panama">Panama</option><option value="Papua New Guinea">Papua New Guinea</option><option value="Paraguay">Paraguay</option><option value="Peru">Peru</option><option value="Philippines">Philippines</option><option value="Portugal">Portugal</option><option value="Puerto Rico">Puerto Rico</option><option value="Reunion">Reunion</option><option value="Romania">Romania</option><option value="Russia">Russia</option><option value="Rwanda">Rwanda</option><option value="Saint Vincent and the Grenadines">Saint Vincent and the Grenadines</option><option value="Saudi Arabia">Saudi Arabia</option><option value="Senegal">Senegal</option><option value="Sierra Leone">Sierra Leone</option><option value="Small Island Developing States (FAO)">Small Island Developing States (FAO)</option><option value="Solomon Islands">Solomon Islands</option><option value="Somalia">Somalia</option><option value="South Africa">South Africa</option><option value="South America">South America</option><option value="South America (FAO)">South America (FAO)</option><option value="South Korea">South Korea</option><option value="South Sudan">South Sudan</option><option value="South-eastern Asia (FAO)">South-eastern Asia (FAO)</option><option value="Southern Africa (FAO)">Southern Africa (FAO)</option><option value="Southern Asia (FAO)">Southern Asia (FAO)</option><option value="Southern Europe (FAO)">Southern Europe (FAO)</option><option value="Spain">Spain</option><option value="Sri Lanka">Sri Lanka</option><option value="Sudan">Sudan</option><option value="Sudan (former)">Sudan (former)</option><option value="Suriname">Suriname</option><option value="Syria">Syria</option><option value="Taiwan">Taiwan</option><option value="Tajikistan">Tajikistan</option><option value="Tanzania">Tanzania</option><option value="Thailand">Thailand</option><option value="Togo">Togo</option><option value="Trinidad and Tobago">Trinidad and Tobago</option><option value="Turkey">Turkey</option><option value="Turkmenistan">Turkmenistan</option><option value="USSR">USSR</option><option value="Uganda">Uganda</option><option value="Ukraine">Ukraine</option><option value="United States">United States</option><option value="Upper-middle-income countries">Upper-middle-income countries</option><option value="Uruguay">Uruguay</option><option value="Uzbekistan">Uzbekistan</option><option value="Venezuela">Venezuela</option><option value="Vietnam">Vietnam</option><option value="Western Africa (FAO)">Western Africa (FAO)</option><option value="Western Asia (FAO)">Western Asia (FAO)</option><option value="Western Europe (FAO)">Western Europe (FAO)</option><option value="World">World</option><option value="Yugoslavia">Yugoslavia</option><option value="Zambia">Zambia</option><option value="Zimbabwe">Zimbabwe</option></select>
+</div>
+<div class="chart"><canvas id="historicalChart" style="box-sizing: border-box; display: block; height: 300px; width: 1006px;" width="1006" height="300"></canvas></div>
+</div>
+
+<div class="card" style="margin-top:20px">
+<h2>Historical Records</h2>
+<div class="table-wrap">
+<table>
+<thead><tr><th>YEAR</th><th>COUNTRY / REGION</th><th>YIELD (TONNES/HA)</th></tr></thead>
+<tbody id="historicalTable"><tr><td>2024</td><td>Afghanistan</td><td>5.062</td></tr><tr><td>2023</td><td>Afghanistan</td><td>4.628</td></tr><tr><td>2022</td><td>Afghanistan</td><td>4.625</td></tr><tr><td>2021</td><td>Afghanistan</td><td>4.407</td></tr><tr><td>2020</td><td>Afghanistan</td><td>4.442</td></tr><tr><td>2019</td><td>Afghanistan</td><td>4.477</td></tr><tr><td>2018</td><td>Afghanistan</td><td>4.471</td></tr><tr><td>2017</td><td>Afghanistan</td><td>4.615</td></tr><tr><td>2016</td><td>Afghanistan</td><td>4.472</td></tr><tr><td>2015</td><td>Afghanistan</td><td>3.732</td></tr><tr><td>2014</td><td>Afghanistan</td><td>3.643</td></tr><tr><td>2013</td><td>Afghanistan</td><td>3.727</td></tr><tr><td>2012</td><td>Afghanistan</td><td>3.429</td></tr><tr><td>2011</td><td>Afghanistan</td><td>3.200</td></tr><tr><td>2010</td><td>Afghanistan</td><td>3.231</td></tr><tr><td>2009</td><td>Afghanistan</td><td>3.225</td></tr><tr><td>2008</td><td>Afghanistan</td><td>3.221</td></tr><tr><td>2007</td><td>Afghanistan</td><td>3.247</td></tr><tr><td>2006</td><td>Afghanistan</td><td>3.375</td></tr><tr><td>2005</td><td>Afghanistan</td><td>3.031</td></tr><tr><td>2004</td><td>Afghanistan</td><td>2.374</td></tr><tr><td>2003</td><td>Afghanistan</td><td>2.993</td></tr><tr><td>2002</td><td>Afghanistan</td><td>2.874</td></tr><tr><td>2001</td><td>Afghanistan</td><td>2.000</td></tr><tr><td>2000</td><td>Afghanistan</td><td>2.000</td></tr><tr><td>1999</td><td>Afghanistan</td><td>2.000</td></tr><tr><td>1998</td><td>Afghanistan</td><td>2.500</td></tr><tr><td>1997</td><td>Afghanistan</td><td>2.222</td></tr><tr><td>1996</td><td>Afghanistan</td><td>1.943</td></tr><tr><td>1995</td><td>Afghanistan</td><td>2.294</td></tr><tr><td>1994</td><td>Afghanistan</td><td>1.900</td></tr><tr><td>1993</td><td>Afghanistan</td><td>1.714</td></tr><tr><td>1992</td><td>Afghanistan</td><td>1.714</td></tr><tr><td>1991</td><td>Afghanistan</td><td>1.936</td></tr><tr><td>1990</td><td>Afghanistan</td><td>1.903</td></tr><tr><td>1989</td><td>Afghanistan</td><td>1.882</td></tr><tr><td>1988</td><td>Afghanistan</td><td>1.906</td></tr><tr><td>1987</td><td>Afghanistan</td><td>2.000</td></tr><tr><td>1986</td><td>Afghanistan</td><td>2.240</td></tr><tr><td>1985</td><td>Afghanistan</td><td>2.248</td></tr><tr><td>1984</td><td>Afghanistan</td><td>2.242</td></tr><tr><td>1983</td><td>Afghanistan</td><td>2.258</td></tr><tr><td>1982</td><td>Afghanistan</td><td>2.199</td></tr><tr><td>1981</td><td>Afghanistan</td><td>2.241</td></tr><tr><td>1980</td><td>Afghanistan</td><td>2.173</td></tr><tr><td>1979</td><td>Afghanistan</td><td>2.131</td></tr><tr><td>1978</td><td>Afghanistan</td><td>2.038</td></tr><tr><td>1977</td><td>Afghanistan</td><td>1.905</td></tr><tr><td>1976</td><td>Afghanistan</td><td>2.133</td></tr><tr><td>1975</td><td>Afghanistan</td><td>2.071</td></tr><tr><td>1974</td><td>Afghanistan</td><td>2.000</td></tr><tr><td>1973</td><td>Afghanistan</td><td>2.000</td></tr><tr><td>1972</td><td>Afghanistan</td><td>1.905</td></tr><tr><td>1971</td><td>Afghanistan</td><td>1.750</td></tr><tr><td>1970</td><td>Afghanistan</td><td>1.812</td></tr><tr><td>1969</td><td>Afghanistan</td><td>1.976</td></tr><tr><td>1968</td><td>Afghanistan</td><td>1.952</td></tr><tr><td>1967</td><td>Afghanistan</td><td>1.922</td></tr><tr><td>1966</td><td>Afghanistan</td><td>1.518</td></tr><tr><td>1965</td><td>Afghanistan</td><td>1.727</td></tr><tr><td>1964</td><td>Afghanistan</td><td>1.727</td></tr><tr><td>1963</td><td>Afghanistan</td><td>1.519</td></tr><tr><td>1962</td><td>Afghanistan</td><td>1.519</td></tr><tr><td>1961</td><td>Afghanistan</td><td>1.519</td></tr></tbody>
+</table>
+</div>
+</div>
+</section>
+
+<!-- EVALUATION -->
+<section id="evaluation" class="page">
+<div class="heading">
+<span class="eyebrow">MODEL PERFORMANCE</span>
+<h1>Model Evaluation</h1>
+<p>Evaluation results of the prototype's Linear Regression baseline.</p>
+</div>
+
+<div class="grid three">
+<div class="stat"><small>MAE</small><strong class="metric" id="mae">0.6911</strong><p>Mean Absolute Error</p></div>
+<div class="stat"><small>RMSE</small><strong class="metric" id="rmse">0.9886</strong><p>Root Mean Squared Error</p></div>
+<div class="stat"><small>R-SQUARED</small><strong class="metric" id="r2">0.8096</strong><p>Coefficient of Determination</p></div>
+</div>
+
+<div class="card" style="margin-top:20px">
+<h2>Evaluation Methodology</h2>
+<p>Model: Simple Linear Regression baseline</p>
+<p>Training: First 80% of historical observations per entity</p>
+<p>Testing: Last 20% of historical observations per entity</p>
+<p>Target: Rice yield in tonnes per hectare</p>
+<div class="notice warning">These metrics represent the browser-based Linear Regression baseline, not a trained Random Forest model.</div>
+</div>
+</section>
+
+<!-- HISTORY -->
+<section id="history" class="page">
+<div class="heading">
+<span class="eyebrow">SAVED RECORDS</span>
+<h1>Prediction History</h1>
+<p>Review the predictions generated using your account.</p>
+</div>
+
+<div class="card">
+<button class="secondary" onclick="displayHistory()">Refresh History</button>
+<button class="secondary" onclick="clearHistory()">Clear My History</button>
+<div class="table-wrap" style="margin-top:20px">
+<table>
+<thead><tr><th>#</th><th>COUNTRY</th><th>YEAR</th><th>ESTIMATED YIELD</th><th>DATE</th></tr></thead>
+<tbody id="historyTable"><tr><td>1</td><td>Philippines</td><td>2023</td><td>4.329 tonnes/ha</td><td>12/7/2026, 10:14:51 AM</td></tr></tbody>
+</table>
+</div>
+</div>
+</section>
+
+<!-- DATASET -->
+<section id="dataset" class="page active">
+<div class="heading">
+<span class="eyebrow">DATA MANAGEMENT</span>
+<h1>Dataset Upload</h1>
+<p>Import the Rice Yields Dataset to activate the system.</p>
+</div>
+
+<div class="card">
+<h2>Upload Rice Yield CSV</h2>
+<div class="upload">
+<h1>📂</h1>
+<h3>Select Your Dataset</h3>
+<p>Upload your rice-yields.csv file.</p>
+<input type="file" id="csvFile" accept=".csv">
+<br>
+<button class="primary" onclick="importDataset()">IMPORT DATASET</button>
+<p id="uploadMessage">Successfully imported 9,934 records.</p>
+</div>
+</div>
+
+<div class="card" style="margin-top:20px">
+<h2>Dataset Information</h2>
+<table>
+<tbody><tr><th>Dataset Name</th><td>Rice Yields Dataset</td></tr>
+<tr><th>Source</th><td>Our World in Data / FAO</td></tr>
+<tr><th>Expected Records</th><td>9,934 observations (proposal figure)</td></tr>
+<tr><th>Expected Entities</th><td>170 countries and regional entities (proposal figure)</td></tr>
+<tr><th>Year Coverage</th><td>1961–2024 (proposal figure)</td></tr>
+<tr><th>Features</th><td>Entity and Year</td></tr>
+<tr><th>Target</th><td>Rice Yield (tonnes per hectare)</td></tr>
+</tbody></table>
+<div class="notice" id="datasetStatus">Loaded 9934 valid observations from 170 entities.</div>
+</div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="page">
+<div class="heading">
+<span class="eyebrow">PROJECT INFORMATION</span>
+<h1>About RiceYieldPredict</h1>
+<p>Rice Yield Prediction System — Final Project.</p>
+</div>
+
+<div class="card">
+<h2>Problem Statement</h2>
+<p>Rice is one of the most important crops for food production and food security. However, rice yield differs across countries and regions and changes over time. Understanding these changes can help analyze agricultural production and support better decisions.</p>
+
+<h2>Project Objectives</h2>
+<p>• Develop a Machine Learning model using historical rice yield data.</p>
+<p>• Analyze rice yield trends across countries and regions.</p>
+<p>• Train and evaluate the prediction model.</p>
+<p>• Create a user-friendly website for rice yield prediction.</p>
+<p>• Display estimated yield and historical data.</p>
+
+<h2>Dataset Source</h2>
+<p>Rice Yields Dataset from Our World in Data, based on FAO data.</p>
+<a href="https://ourworldindata.org/grapher/rice-yields" target="_blank">Open Dataset Source ↗</a>
+
+<h2 style="margin-top:25px">Machine Learning Method</h2>
+<p>Proposed main model: Random Forest Regression.</p>
+<p>Baseline model: Linear Regression.</p>
+<p>Evaluation: MAE, RMSE and R-squared.</p>
+
+<h2 style="margin-top:25px">Technology Stack</h2>
+<p>Frontend: HTML, CSS and JavaScript.</p>
+<p>Proposed backend: Java and Spring Boot.</p>
+<p>Machine Learning: Weka.</p>
+<p>Database: MySQL.</p>
+
+<div class="notice warning">
+This is a standalone HTML prototype. It is not yet connected to Spring Boot, MySQL or a trained Weka Random Forest model.
+</div>
+</div>
+</section>
+
+<footer class="footer">
+RiceYieldPredict | Rice Yield Prediction System | ARGE C. ORBOC
+</footer>
+
+</div>
+</main>
+</div>
+
+<script>
+/* APPLICATION DATA */
+let data=[];
+let countries=[];
+let overviewChart=null;
+let historicalChart=null;
+let currentUser=null;
+
+/* ACCOUNT STORAGE */
+function getAccounts(){
+try{
+return JSON.parse(localStorage.getItem("riceAccounts")||"[]");
+}catch(e){
+return [];
+}
+}
+
+function saveAccounts(accounts){
+localStorage.setItem("riceAccounts",JSON.stringify(accounts));
+}
+
+/* INITIAL OWNER ACCOUNT */
+function initializeAccounts(){
+let accounts=getAccounts();
+
+if(!accounts.some(a=>a.username==="arge")){
+accounts.push({
+name:"ARGE C. ORBOC",
+email:"arge@example.com",
+username:"arge",
+password:"0424"
+});
+saveAccounts(accounts);
+}
+}
+
+/* AUTHENTICATION NAVIGATION */
+function showAuth(form){
+["loginForm","registerForm","forgotForm"].forEach(id=>{
+document.getElementById(id).classList.add("hidden");
+});
+
+const selected={
+login:"loginForm",
+register:"registerForm",
+forgot:"forgotForm"
+};
+
+document.getElementById(selected[form]).classList.remove("hidden");
+}
+
+/* LOGIN */
+function login(){
+const username=document.getElementById("loginUsername").value.trim();
+const password=document.getElementById("loginPassword").value;
+const message=document.getElementById("loginMessage");
+
+const accounts=getAccounts();
+
+const account=accounts.find(a=>
+a.username.toLowerCase()===username.toLowerCase() &&
+a.password===password
+);
+
+if(!account){
+message.className="auth-message auth-error";
+message.textContent="Incorrect username or password.";
+return;
+}
+
+currentUser=account;
+
+document.getElementById("loginPage").classList.add("hidden");
+document.getElementById("app").classList.remove("hidden");
+
+document.getElementById("displayUser").textContent=account.name;
+document.getElementById("welcomeName").textContent=account.name.split(" ")[0];
+document.getElementById("userInitial").textContent=account.name.charAt(0).toUpperCase();
+
+updateStats();
+showPage("home");
+}
+
+/* CREATE ACCOUNT */
+function registerAccount(){
+const name=document.getElementById("regName").value.trim();
+const email=document.getElementById("regEmail").value.trim().toLowerCase();
+const username=document.getElementById("regUsername").value.trim();
+const password=document.getElementById("regPassword").value;
+const confirm=document.getElementById("regConfirm").value;
+
+const message=document.getElementById("registerMessage");
+
+message.className="auth-message auth-error";
+
+if(!name||!email||!username||!password||!confirm){
+message.textContent="Please complete all fields.";
+return;
+}
+
+if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+message.textContent="Please enter a valid email address.";
+return;
+}
+
+if(username.length<3){
+message.textContent="Username must have at least 3 characters.";
+return;
+}
+
+if(password.length<6){
+message.textContent="Password must have at least 6 characters.";
+return;
+}
+
+if(password!==confirm){
+message.textContent="Passwords do not match.";
+return;
+}
+
+const accounts=getAccounts();
+
+if(accounts.some(a=>a.username.toLowerCase()===username.toLowerCase())){
+message.textContent="Username is already taken.";
+return;
+}
+
+if(accounts.some(a=>a.email.toLowerCase()===email)){
+message.textContent="Email is already registered.";
+return;
+}
+
+accounts.push({name,email,username,password});
+saveAccounts(accounts);
+
+message.className="auth-message auth-success";
+message.textContent="Account created successfully! You can now log in.";
+
+document.getElementById("regName").value="";
+document.getElementById("regEmail").value="";
+document.getElementById("regUsername").value="";
+document.getElementById("regPassword").value="";
+document.getElementById("regConfirm").value="";
+
+setTimeout(()=>showAuth("login"),1200);
+}
+
+/* FORGOT PASSWORD */
+function resetPassword(){
+const username=document.getElementById("resetUsername").value.trim();
+const email=document.getElementById("resetEmail").value.trim().toLowerCase();
+const password=document.getElementById("resetPassword").value;
+const confirm=document.getElementById("resetConfirm").value;
+
+const message=document.getElementById("resetMessage");
+message.className="auth-message auth-error";
+
+if(!username||!email||!password||!confirm){
+message.textContent="Please complete all fields.";
+return;
+}
+
+if(password.length<6){
+message.textContent="New password must have at least 6 characters.";
+return;
+}
+
+if(password!==confirm){
+message.textContent="Passwords do not match.";
+return;
+}
+
+const accounts=getAccounts();
+
+const account=accounts.find(a=>
+a.username.toLowerCase()===username.toLowerCase() &&
+a.email.toLowerCase()===email
+);
+
+if(!account){
+message.textContent="Account details do not match.";
+return;
+}
+
+account.password=password;
+saveAccounts(accounts);
+
+message.className="auth-message auth-success";
+message.textContent="Password updated successfully. You can now log in.";
+
+document.getElementById("resetPassword").value="";
+document.getElementById("resetConfirm").value="";
+
+setTimeout(()=>showAuth("login"),1500);
+}
+
+/* LOGOUT */
+function logout(){
+currentUser=null;
+document.getElementById("app").classList.add("hidden");
+document.getElementById("loginPage").classList.remove("hidden");
+
+document.getElementById("loginUsername").value="";
+document.getElementById("loginPassword").value="";
+document.getElementById("loginMessage").textContent="";
+
+showAuth("login");
+}
+
+/* PAGE NAVIGATION */
+function showPage(page,button){
+document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+document.getElementById(page).classList.add("active");
+
+document.querySelectorAll(".nav").forEach(n=>n.classList.remove("active"));
+
+if(button){
+button.classList.add("active");
+}else{
+document.querySelectorAll(".nav").forEach(n=>{
+if(n.getAttribute("onclick").includes("'"+page+"'"))
+n.classList.add("active");
+});
+}
+
+const names={
+home:"Home",
+predict:"Predict Rice Yield",
+historical:"Historical Data",
+evaluation:"Model Evaluation",
+history:"Prediction History",
+dataset:"Dataset Upload",
+about:"About Project"
+};
+
+document.getElementById("pageTitle").textContent=names[page];
+
+if(page==="historical")drawHistorical();
+if(page==="history")displayHistory();
+if(page==="evaluation")evaluateModel();
+}
+
+/* CSV READER */
+function parseCSV(text){
+let rows=[],row=[],field="",quoted=false;
+
+for(let i=0;i<text.length;i++){
+let c=text[i],next=text[i+1];
+
+if(c==='"'&&quoted&&next==='"'){
+field+='"';i++;
+}
+else if(c==='"')quoted=!quoted;
+else if(c===","&&!quoted){
+row.push(field);field="";
+}
+else if((c==="\n"||c==="\r")&&!quoted){
+row.push(field);
+if(row.some(x=>x.trim()))rows.push(row);
+row=[];field="";
+if(c==="\r"&&next==="\n")i++;
+}
+else field+=c;
+}
+
+row.push(field);
+if(row.some(x=>x.trim()))rows.push(row);
+return rows;
+}
+
+/* IMPORT DATASET */
+function importDataset(){
+const file=document.getElementById("csvFile").files[0];
+const message=document.getElementById("uploadMessage");
+
+if(!file){
+message.textContent="Please select a CSV file.";
+return;
+}
+
+const reader=new FileReader();
+
+reader.onload=function(){
+try{
+const rows=parseCSV(reader.result);
+
+if(!rows.length)throw Error("The CSV file is empty.");
+
+const headers=rows[0].map(x=>
+x.replace(/^\uFEFF/,"").trim().toLowerCase()
+);
+
+const ei=headers.indexOf("entity");
+const yi=headers.indexOf("year");
+const vi=headers.findIndex(x=>x.includes("yield")&&!x.includes("growth"));
+
+if(ei<0||yi<0||vi<0)
+throw Error("CSV needs Entity, Year and a yield column.");
+
+let temp=[];
+
+for(let i=1;i<rows.length;i++){
+const r=rows[i];
+const entity=(r[ei]||"").trim();
+const year=Number(r[yi]);
+const value=Number((r[vi]||"").replace(/,/g,"").trim());
+
+if(entity&&Number.isInteger(year)&&Number.isFinite(value)&&value>0){
+temp.push({entity,year,value});
+}
+}
+
+if(temp.length<5)throw Error("Not enough valid records.");
+
+data=temp;
+countries=[...new Set(data.map(x=>x.entity))].sort();
+
+fillCountries();
+updateStats();
+drawOverview();
+evaluateModel();
+
+message.textContent="Successfully imported "+data.length.toLocaleString()+" records.";
+
+document.getElementById("datasetStatus").textContent=
+"Loaded "+data.length+" valid observations from "+countries.length+" entities.";
+
+showPage("home");
+
+}catch(e){
+message.textContent="Import error: "+e.message;
+}
+};
+
+reader.readAsText(file);
+}
+
+/* COUNTRY DROPDOWNS */
+function fillCountries(){
+["country","historyCountry"].forEach(id=>{
+const s=document.getElementById(id);
+s.innerHTML="";
+
+countries.forEach(c=>{
+const o=document.createElement("option");
+o.value=c;
+o.textContent=c;
+s.appendChild(o);
+});
+});
+}
+
+/* PREDICTION HISTORY STORAGE */
+function historyKey(){
+return "riceYieldHistory_"+(currentUser?currentUser.username:"guest");
+}
+
+function getHistory(){
+try{
+return JSON.parse(localStorage.getItem(historyKey())||"[]");
+}catch(e){
+return [];
+}
+}
+
+function saveHistory(history){
+localStorage.setItem(historyKey(),JSON.stringify(history));
+}
+
+/* DASHBOARD STATISTICS */
+function updateStats(){
+if(!data.length){
+document.getElementById("totalRecords").textContent="0";
+document.getElementById("totalEntities").textContent="0";
+document.getElementById("yearRange").textContent="—";
+}else{
+const years=data.map(x=>x.year);
+
+document.getElementById("totalRecords").textContent=data.length.toLocaleString();
+document.getElementById("totalEntities").textContent=countries.length;
+document.getElementById("yearRange").textContent=
+Math.min(...years)+"–"+Math.max(...years);
+}
+
+document.getElementById("totalPredictions").textContent=getHistory().length;
+}
+
+/* LINEAR REGRESSION */
+function linearModel(records){
+if(records.length<2)throw Error("At least two historical records are required.");
+
+const mx=records.reduce((s,r)=>s+r.year,0)/records.length;
+const my=records.reduce((s,r)=>s+r.value,0)/records.length;
+
+let numerator=0,denominator=0;
+
+records.forEach(r=>{
+numerator+=(r.year-mx)*(r.value-my);
+denominator+=(r.year-mx)**2;
+});
+
+if(!denominator)throw Error("Year values must vary.");
+
+const slope=numerator/denominator;
+const intercept=my-slope*mx;
+
+return year=>intercept+slope*year;
+}
+
+/* PREDICT YIELD */
+function predictYield(){
+const entity=document.getElementById("country").value;
+const year=Number(document.getElementById("year").value);
+const error=document.getElementById("predictionError");
+const box=document.getElementById("predictionResult");
+
+error.textContent="";
+box.style.display="none";
+
+if(!data.length){
+error.textContent="Upload your dataset first.";
+return;
+}
+
+if(!entity){
+error.textContent="Select a country.";
+return;
+}
+
+if(!Number.isInteger(year)||year<1800||year>2100){
+error.textContent="Enter a valid year.";
+return;
+}
+
+try{
+const records=data.filter(r=>r.entity===entity);
+const estimate=linearModel(records)(year);
+
+if(!Number.isFinite(estimate))
+throw Error("Prediction could not be calculated.");
+
+const value=Math.max(0,estimate);
+
+document.getElementById("yieldValue").textContent=value.toFixed(3);
+
+document.getElementById("resultInfo").textContent=
+entity+" | "+year+" | Calculated from "+records.length+
+" historical observations. This is a trend estimate, not an official forecast.";
+
+box.style.display="block";
+
+const history=getHistory();
+
+history.unshift({
+entity,
+year,
+value,
+date:new Date().toLocaleString()
+});
+
+saveHistory(history.slice(0,200));
+updateStats();
+
+}catch(e){
+error.textContent=e.message;
+}
+}
+
+/* RESET PREDICTION */
+function resetPrediction(){
+document.getElementById("year").value="";
+document.getElementById("predictionResult").style.display="none";
+document.getElementById("predictionError").textContent="";
+}
+
+/* OVERVIEW CHART */
+function drawOverview(){
+if(!data.length)return;
+
+const grouped={};
+
+data.forEach(r=>{
+if(!grouped[r.year])grouped[r.year]=[];
+grouped[r.year].push(r.value);
+});
+
+const years=Object.keys(grouped).map(Number).sort((a,b)=>a-b);
+const values=years.map(y=>
+grouped[y].reduce((a,b)=>a+b,0)/grouped[y].length
+);
+
+if(overviewChart)overviewChart.destroy();
+
+overviewChart=new Chart(document.getElementById("overviewChart"),{
+type:"line",
+data:{
+labels:years,
+datasets:[{
+label:"Average yield (tonnes/ha)",
+data:values,
+borderColor:"#26734b",
+backgroundColor:"rgba(38,115,75,.12)",
+fill:true,
+tension:.3,
+pointRadius:0
+}]
+},
+options:{responsive:true,maintainAspectRatio:false}
+});
+}
+
+/* HISTORICAL CHART */
+function drawHistorical(){
+if(!data.length)return;
+
+const entity=document.getElementById("historyCountry").value||countries[0];
+
+const records=data.filter(r=>r.entity===entity)
+.sort((a,b)=>a.year-b.year);
+
+if(!records.length)return;
+
+if(historicalChart)historicalChart.destroy();
+
+historicalChart=new Chart(document.getElementById("historicalChart"),{
+type:"line",
+data:{
+labels:records.map(r=>r.year),
+datasets:[{
+label:entity+" yield",
+data:records.map(r=>r.value),
+borderColor:"#26734b",
+backgroundColor:"rgba(38,115,75,.12)",
+fill:true,
+tension:.3
+}]
+},
+options:{responsive:true,maintainAspectRatio:false}
+});
+
+const tbody=document.getElementById("historicalTable");
+tbody.innerHTML="";
+
+records.slice().reverse().slice(0,100).forEach(r=>{
+const tr=document.createElement("tr");
+
+[r.year,r.entity,r.value.toFixed(3)].forEach(v=>{
+const td=document.createElement("td");
+td.textContent=v;
+tr.appendChild(td);
+});
+
+tbody.appendChild(tr);
+});
+}
+
+/* MODEL EVALUATION */
+function evaluateModel(){
+if(!data.length)return;
+
+let actual=[],predicted=[];
+const groups={};
+
+data.forEach(r=>(groups[r.entity]??=[]).push(r));
+
+Object.values(groups).forEach(records=>{
+records.sort((a,b)=>a.year-b.year);
+
+if(records.length<5)return;
+
+const cut=Math.floor(records.length*.8);
+
+if(cut<2||cut>=records.length)return;
+
+const model=linearModel(records.slice(0,cut));
+
+records.slice(cut).forEach(r=>{
+actual.push(r.value);
+predicted.push(model(r.year));
+});
+});
+
+if(!actual.length)return;
+
+const mae=actual.reduce((s,v,i)=>s+Math.abs(v-predicted[i]),0)/actual.length;
+const mse=actual.reduce((s,v,i)=>s+(v-predicted[i])**2,0)/actual.length;
+const mean=actual.reduce((s,v)=>s+v,0)/actual.length;
+const total=actual.reduce((s,v)=>s+(v-mean)**2,0);
+const residual=actual.reduce((s,v,i)=>s+(v-predicted[i])**2,0);
+
+document.getElementById("mae").textContent=mae.toFixed(4);
+document.getElementById("rmse").textContent=Math.sqrt(mse).toFixed(4);
+document.getElementById("r2").textContent=total?(1-residual/total).toFixed(4):"N/A";
+}
+
+/* DISPLAY HISTORY */
+function displayHistory(){
+const body=document.getElementById("historyTable");
+const history=getHistory();
+
+body.innerHTML="";
+
+if(!history.length){
+body.innerHTML='<tr><td colspan="5" class="empty">No predictions saved yet.</td></tr>';
+return;
+}
+
+history.forEach((r,i)=>{
+const tr=document.createElement("tr");
+
+[i+1,r.entity,r.year,r.value.toFixed(3)+" tonnes/ha",r.date].forEach(v=>{
+const td=document.createElement("td");
+td.textContent=v;
+tr.appendChild(td);
+});
+
+body.appendChild(tr);
+});
+}
+
+/* CLEAR HISTORY */
+function clearHistory(){
+if(confirm("Delete all your prediction history?")){
+saveHistory([]);
+displayHistory();
+updateStats();
+}
+}
+
+/* STARTUP */
+initializeAccounts();
+</script>
+
+
+
+</body></html>
